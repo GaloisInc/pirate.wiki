@@ -1,0 +1,8 @@
+Throughput and latency benchmarks for various interprocess communication mechanisms.
+
+The following implementations are measured:
+* shmem - interprocess shared memory in userspace
+* process-vm-device - character device copies memory directly from writer process to reader process without passing through kernelspace
+* unix-socket - Unix domain socket
+* unix-pipe - Unix named pipe
+* fuse-unix-pipe - character device running in userspace using the FUSE library. Underlying implementation is a Unix named pipe.

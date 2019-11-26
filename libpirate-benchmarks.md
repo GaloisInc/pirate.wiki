@@ -6,3 +6,15 @@ The following implementations are measured:
 * unix-socket - Unix domain socket
 * unix-pipe - Unix named pipe
 * fuse-unix-pipe - character device running in userspace using the FUSE library. Underlying implementation is a Unix named pipe.
+
+## Throughput
+
+[[/images/channel-throughput-plot.png|channel throughput graph]]
+
+[[/images/channel-throughput-table.png|channel throughput table]]
+
+## Latency
+
+[[/images/channel-latency-plot.png|channel latency graph]]
+
+[[/images/channel-latency-table.png|channel latency table]]

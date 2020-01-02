@@ -19,6 +19,21 @@ net.core.rmem_default, net.core.wmem_default, net.ipv4.udp_rmem_min, net.ipv4.ud
 
 [[/images/channel-throughput-table.png|channel throughput table]]
 
+### Vector reads and writes
+
+Throughput benchmarks for vectorized reads and writes (`readv`/`writev`).
+unix-pipe, unix-socket, and tcp-socket are stream-based transports.
+Vector reads and writes are unnecessary for stream-based transports.
+They are shown for comparison purposes only. The socket equivalent
+of `readv`/`writev` is `recvmmsg`/`sendmmsg`. UDP sockets are a
+datagram-based transport. UDP has no improvement for small packet sizes
+(< 512 bytes) and a relatively small (~20%) improvement for large packet
+sizes. Similar findings have been [reported](http://vger.kernel.org/lpc_net2018_talks/willemdebruijn-lpc2018-udpgso-paper-DRAFT-1.pdf) [elsewhere](https://netdevconf.info/2.1/slides/apr6/varadhan-rdbms-perf.pdf).
+
+[[/images/channel-throughput-readv-plot.png|channel vector throughput graph]]
+
+[[/images/channel-throughput-readv-table.png|channel vector throughput table]]
+
 ## Latency
 
 [[/images/channel-latency-plot.png|channel latency graph]]

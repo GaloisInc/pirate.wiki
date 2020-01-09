@@ -9,6 +9,7 @@ The following implementations are measured:
 * unix-socket - Unix domain socket
 * tcp-socket - TCP/IP socket
 * udp-socket - UDP socket
+* shmem-udp - UDP packets transmitted over interprocess shared memory. UDP and IP packets are constructed in userspace. UDP and IP checksums are computed. AVX2 vector instructors are used to compute checksum. Checksum implementation copied from the [Snabb](https://github.com/snabbco/snabb) project.
 
 Sysctl settings are increased on the UDP socket benchmarks to ensure that no packets are dropped:
 net.core.rmem_default, net.core.wmem_default, net.ipv4.udp_rmem_min, net.ipv4.udp_wmem_min.

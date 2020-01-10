@@ -3,7 +3,7 @@ Throughput and latency benchmarks for various interprocess communication mechani
 The following implementations are measured:
 
 * shmem - interprocess shared memory in userspace
-* uio - userspace IO device. Kernel memory is mapped to userspace
+* uio - userspace IO device. Kernel memory is mapped to userspace and used as shared memory
 * process-vm-device - character device copies memory directly from writer process to reader process without passing through kernelspace
 * unix-pipe - Unix named pipe
 * unix-socket - Unix domain socket

@@ -44,14 +44,14 @@ Resources are grouped by a resource type. Each of these resource types can be in
 
 # Resource types
 
-# LibPirate channels
+## LibPirate channels
 
 LibPirate channels enable a uniform interface to communication between enclaves across different devices these can be configured using the launcher configuration file.
 
-# Strings, Ints, Lists
+## Strings, Ints, Lists
 
 The configuration file can be used for arbitrary key-value parameters allowing enclaves to completely rely on the launcher resource system for configuration and not need to duplicate configuration file support for each enclave.
 
-# Files, Network sockets, Pipes
+## Files, Network sockets, Pipes
 
 Enclaves could potentially be isolated both from the host system's network and operating system. Open file descriptors and network socket descriptors could be passed into a running enclave using the resource system.

@@ -12,7 +12,16 @@ The following implementations are measured:
 * shmem-udp - UDP packets transmitted over interprocess shared memory. UDP and IP packets are constructed in userspace. UDP and IP checksums are computed. AVX2 vector instructions are used to compute checksum. Checksum implementation copied from the [Snabb](https://github.com/snabbco/snabb) project.
 
 Sysctl settings are increased on the UDP socket benchmarks to ensure that no packets are dropped:
-net.core.rmem_default, net.core.wmem_default, net.ipv4.udp_rmem_min, net.ipv4.udp_wmem_min.
+
+```
+sudo sysctl -w net.core.wmem_default=268435456
+sudo sysctl -w net.core.rmem_default=268435456
+sudo sysctl -w net.core.wmem_max=268435456
+sudo sysctl -w net.core.rmem_max=268435456
+sudo sysctl -w net.ipv4.udp_rmem_min=268435456
+sudo sysctl -w net.ipv4.udp_wmem_min=268435456
+sudo sysctl -w fs.pipe-max-size=268435456
+```
 
 ## Throughput
 
